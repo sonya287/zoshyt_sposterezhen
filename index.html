@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Зошит спостережень НУШ</title>
+<meta name="claude:search" content="Інтерактивний зошит спостережень НУШ для вчителя 2–4 класів: список учнів, очікувані результати з предметів, перевірки й комплексні діагностувальні роботи з датами, журнал рівнів одним натисканням, звіт за семестр з діаграмами та друк у PDF. Схожий на електронний класний журнал.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light dark;--bg:#f4f7fb;--fg:#1d2733;--card:#fff;--bd:#d3dbe6;--ac:#2a6fdb;--mu:#66717f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a21;--fg:#e6edf3;--card:#1e2530;--bd:#38424f;--ac:#6ea8ff;--mu:#9aa6b2}}
+:root[data-theme="dark"]{--bg:#151a21;--fg:#e6edf3;--card:#1e2530;--bd:#38424f;--ac:#6ea8ff;--mu:#9aa6b2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px}
+header b{font-size:1.15rem}
+nav{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto}
+nav button{white-space:nowrap}
+main{padding:0 16px 40px;max-width:1100px;margin:auto}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 11px;min-height:38px}
+button{cursor:pointer}button.on,button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.d{color:#d9432f;border-color:#d9432f}button.x{min-height:0;padding:0 8px;border:0;color:#d9432f;background:none;font-size:1.2rem}
+textarea{width:100%;box-sizing:border-box}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+.row label{display:flex;flex-direction:column;font-size:.85rem;color:var(--mu);gap:3px}
+.n{color:var(--mu);font-size:.9rem}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left;font-size:.9rem}
+th{font-size:.78rem;font-weight:600;vertical-align:bottom}
+.jr td:first-child,.jr th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:130px}
+.jr td{text-align:center;padding:3px}
+.cell{width:44px;height:36px;padding:0;border-radius:8px;font-weight:700;color:#fff;background:var(--bg);border:1px solid var(--bd)}
+.cell:empty::before{content:"·";color:var(--mu)}
+.br{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.br button{min-width:44px;font-weight:700}
+.bar{display:flex;height:28px;border-radius:7px;overflow:hidden;background:var(--bd);margin:3px 0 10px}
+.bar i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:.8rem;font-weight:700}
+.bar.e{align-items:center;padding-left:10px;font-size:.8rem;color:var(--mu)}
+.lb{font-size:.9rem}
+.lg span{margin-right:14px;white-space:nowrap;font-size:.85rem}
+.lg b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#pa{background:#fff;color:#000;padding:18px;border:1px solid var(--bd);border-radius:10px}
+#pa .bar{background:#ddd}#pa th,#pa td{border-color:#888;color:#000}
+.pt td{height:26px}
+ol li{margin:3px 0}.sr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--bd)}.lv{display:flex;gap:6px}.fb{display:inline-block;min-width:34px;padding:6px 8px;border-radius:8px;color:#fff;font-weight:700}.lb2{min-width:46px;min-height:42px;font-weight:700}
+@page{margin:12mm}@page land{size:A4 landscape}
+.land{page:land}
+@media print{:root{--bg:#fff;--fg:#000;--card:#fff;--bd:#999;padding:0}.np{display:none!important}body{background:#fff}main{padding:0;max-width:none}#pa{border:0;padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header class="np"><b>📒 Зошит спостережень НУШ</b><select id="cs0" onchange="S.cur=+this.value;save();R()"></select></header>
+<nav class="np" id="nav"></nav>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),J=a=>a.join(''),uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const SUBJ={'Інформатика':['Виконує прості дії з пристроями та програмами','Створює й редагує тексти та малюнки','Дотримується правил безпечної поведінки в мережі','Складає й виконує алгоритми'],
+'Українська мова і читання':['Читає вголос і розуміє прочитане','Пише відповідно до вивчених правил','Усно висловлює власні думки'],
+'Математика':['Виконує арифметичні дії у вивченому діапазоні','Розв’язує текстові задачі','Розпізнає геометричні фігури та величини'],
+'Англійська мова':['Розуміє усні та письмові повідомлення','Спілкується у типових ситуаціях'],
+'Я досліджую світ':['Досліджує довкілля й описує результати','Дотримується правил безпеки та взаємодії'],
+'Мистецтво':['Створює художні образи','Виконує музичні й творчі завдання'],
+'Дизайн і технології':['Виготовляє виріб за зразком або власним задумом'],
+'Фізична культура':['Виконує вправи та дотримується правил гри']};
+
+const L34=[['В','Високий'],['Д','Достатній'],['С','Середній'],['П','Початковий'],['З','немає']];
+const CL=['#1f8a5b','#2a9d9d','#e8963c','#e0533d','#8a94a1'],ALL='Комплексна (усі предмети)';
+const LV=c=>L34,TY=['Урок','Практична робота','Тестування','Діагностувальна робота','Перевірка','Комплексна діагностувальна робота'],TS={'Урок':'урок','Практична робота':'практ.','Тестування':'тест','Діагностувальна робота':'діагн.'};
+const mkC=(n,g)=>({name:n,grade:g,st:[],out:JSON.parse(JSON.stringify(SUBJ)),ch:[],mk:{}});
+let S=null,V='cls',PV='stu',PS='',DC=0;
+try{S=JSON.parse(localStorage.getItem('znsp'))}catch(e){}
+if(!S||!S.cls)S={cls:[mkC('2-А',2)],cur:0};
+const Y=new Date().getMonth()>=7?new Date().getFullYear():new Date().getFullYear()-1;
+function sem(n){S.sem=n;S.f=n==1?Y+'-09-01':(Y+1)+'-01-01';S.t=n==1?Y+'-12-31':(Y+1)+'-05-31'}
+if(!S.f)sem(1);
+const save=()=>{try{localStorage.setItem('znsp',JSON.stringify(S))}catch(e){}};
+const C=()=>S.cls[S.cur];
+const fd=d=>d?d.split('-').reverse().join('.'):'';
+const srt=c=>[...c.ch].sort((a,b)=>(a.d||'').localeCompare(b.d||''));
+const inR=h=>!h.d||(h.d>=S.f&&h.d<=S.t);
+const lg=c=>'<p class="lg">'+J(LV(c).map((x,i)=>`<span><b style="background:${CL[i]}"></b>${x[0]} — ${x[1]}</span>`))+'</p>';
+function dd(c,chs,sts){const d=[0,0,0,0];chs.forEach(h=>sts.forEach(s=>{const v=c.mk[h.id+'_'+s.i];if(v!=null&&v<4)d[v]++}));return d}
+function bar(d,c){const t=d.reduce((a,b)=>a+b,0);return t?'<div class="bar">'+J(d.map((n,i)=>n?`<i style="width:${n/t*100}%;background:${CL[i]}" title="${LV(c)[i][1]}: ${n}">${LV(c)[i][0]} ${n}</i>`:''))+'</div>':'<div class="bar e">ще немає оцінок</div>'}
+const tb=(h,r,cl)=>`<table class="pt ${cl||''}"><tr>${J(h.map(x=>`<th>${x}</th>`))}</tr>${J(r.map(x=>`<tr>${J(x.map(y=>`<td>${y}</td>`))}</tr>`))}</table>`;
+const cellA=(c,k)=>{const v=c.mk[k];return v==null?'':`style="background:${CL[v]}">${LV(c)[v][0]}`};
+
+const VW={
+cls(){const c=C();return `<h2>Клас і список учнів</h2>
+<div class="row"><label>Назва<input value="${esc(c.name)}" oninput="C().name=this.value;save();$('#cs0').options[S.cur].text=this.value+' ('+C().grade+' кл.)'"></label>
+<label>Клас<select onchange="C().grade=+this.value;save();R()">${J([2,3,4].map(g=>`<option ${c.grade==g?'selected':''}>${g}</option>`))}</select></label>
+<button onclick="S.cls.push(mkC('Новий клас',2));S.cur=S.cls.length-1;save();R()">+ Новий клас</button>
+<button class="d" onclick="delCl()">${DC?'Точно видалити?':'Видалити клас'}</button></div>
+<p class="n">Шкала для ${c.grade} класу: ${LV(c).map(x=>x[0]+' — '+x[1]).join(' · ')}</p>
+<h3>Додати учнів</h3><p class="n">Скопіюйте стовпець імен з Word або Excel і вставте сюди — один учень у рядку. Номери на початку рядків буде прибрано.</p>
+<textarea id="paste" rows="5" placeholder="Вставте список тут…"></textarea><div class="row"><button class="p" onclick="addSt()">Додати до списку</button></div>
+<h3>Учні (${c.st.length})</h3><ol>${J(c.st.map(s=>`<li>${esc(s.n)} <button class="x" onclick="delSt('${s.i}')">×</button></li>`))}</ol>`},
+out(){const c=C(),k=Object.keys(c.out);return `<h2>Очікувані результати</h2><p class="n">По одному результату в рядку. Редагуйте текст під себе — зміни зберігаються автоматично.</p>`+J(k.map((s,i)=>`<details><summary>${esc(s)} (${c.out[s].length})</summary><textarea rows="6" oninput="setOut(${i},this.value)">${esc(c.out[s].join('\n'))}</textarea><div class="row"><button class="d" onclick="delSub(${i})">Видалити предмет</button></div></details>`))+`<div class="row"><label>Новий предмет<input id="ns"></label><button onclick="addSub()">+ Додати</button></div>`},
+chk(){const c=C(),ch=srt(c);return `<h2>Перевірки та діагностувальні роботи</h2>
+<details open><summary>Уроки семестру</summary><p class="n">Створить колонку для кожного уроку в періоді ${fd(S.f)}–${fd(S.t)} (змінити період можна у вкладці «Звіт»). Позначте дні тижня, коли у вас урок. Свята й пропущені уроки видаліть зі списку нижче.</p><div class="row">${J([1,2,3,4,5].map(d=>`<label style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" class="wd" value="${d}" style="min-height:0"> ${['Пн','Вт','Ср','Чт','Пт'][d-1]}</label>`))}<label>Предмет<select id="ls">${J(Object.keys(c.out).map(s=>`<option ${s=='Інформатика'?'selected':''}>${esc(s)}</option>`))}</select></label><button class="p" onclick="genL()">Створити уроки</button><button class="d" onclick="C().ch=C().ch.filter(h=>h.y!='Урок');save();R()">Видалити всі уроки</button></div></details>
+<div class="row"><label>Дата<input id="cd" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+<label>Вид<select id="cy">${J(TY.map(t=>`<option>${t}</option>`))}</select></label>
+<label>Предмет<select id="cs" onchange="fo()">${J([...Object.keys(c.out),ALL].map(s=>`<option>${esc(s)}</option>`))}</select></label>
+<label>Очікуваний результат<select id="co"></select></label><button class="p" onclick="addCh()">+ Додати</button></div>
+<div class="tw"><table><tr><th>Дата</th><th>Вид</th><th>Предмет</th><th>Результат</th><th></th></tr>${J(ch.map(h=>`<tr><td><input type="date" value="${h.d}" onchange="setD('${h.id}',this.value)"></td><td><select onchange="setY('${h.id}',this.value)">${J(TY.map(t=>`<option ${t==h.y?'selected':''}>${t}</option>`))}</select></td><td>${esc(h.s)}</td><td>${esc(h.o||'')}</td><td><button class="x" onclick="delCh('${h.id}')">×</button></td></tr>`))}</table></div>`},
+jr(){return S.jm===0?VW.jr1():VW.jr2()},
+jr1(){const c=C(),ch=srt(c),l=LV(c);if(!c.st.length||!ch.length)return '<h2>Журнал</h2><p>Спершу додайте учнів і хоча б одну перевірку.</p>';
+if(!ch.find(x=>x.id==S.cw))S.cw=ch[ch.length-1].id;
+const i=ch.findIndex(x=>x.id==S.cw),h=ch[i];
+return `<h2>Журнал</h2><div class="row np"><button onclick="pw(${i-1})" ${i?'':'disabled'}>‹</button><select onchange="S.cw=this.value;R()" style="flex:1;min-width:200px">${J(ch.map(x=>`<option value="${x.id}" ${x.id==S.cw?'selected':''}>${fd(x.d)} · ${esc(x.y)} (${esc(x.s)})</option>`))}</select><button onclick="pw(${i+1})" ${i<ch.length-1?'':'disabled'}>›</button><button onclick="S.jm='t';R()">Таблиця всіх робіт</button><select onchange="setY('${h.id}',this.value)">${J(TY.map(t=>`<option ${t==h.y?'selected':''}>${t}</option>`))}</select><button class="d" onclick="delCh('${h.id}')">Видалити цю роботу</button></div>${h.o?`<p class="n">Очікуваний результат: ${esc(h.o)}</p>`:''}<p class="n">Торкніться літери біля учня. Повторне торкання знімає позначку.</p><div class="tw">${J(c.st.map((s,n)=>{const k=h.id+'_'+s.i,v=c.mk[k];return `<div class="sr"><span>${n+1}. ${esc(s.n)}</span><span class="lv">${J(l.map((x,j)=>`<button class="lb2" data-k="${k}" data-j="${j}" onclick="sv(this)" style="${v===j?'background:'+CL[j]+';color:#fff;border-color:'+CL[j]:''}" title="${x[1]}">${x[0]}</button>`))}</span></div>`}))}</div>`},
+jr2(){const c=C(),ch=srt(c),l=LV(c);if(!c.st.length||!ch.length)return '<h2>Журнал</h2><p>Спершу додайте учнів і хоча б одну перевірку.</p>';
+return `<h2>Журнал</h2><div class="row np"><button onclick="S.jm=0;R()">← По роботі</button></div><div class="br np">Пензель:<button class="${S.br==null?'on':''}" onclick="S.br=null;R()">Цикл</button>${J(l.map((x,i)=>`<button class="${S.br===i?'on':''}" style="${S.br===i?'':'border-color:'+CL[i]}" onclick="S.br=${i};R()" title="${x[1]}">${x[0]}</button>`))}<button class="${S.br=='x'?'on':''}" onclick="S.br='x';R()">Стерти</button></div>
+<p class="n">Оберіть рівень і торкайтеся клітинок — по одному натисканню. У режимі «Цикл» кожне натискання змінює рівень по колу.</p>
+<div class="tw"><table class="jr"><tr><th>Учень</th>${J(ch.map(h=>`<th title="Відкрити" style="cursor:pointer" onclick="S.cw='${h.id}';S.jm=0;R()">${fd(h.d).slice(0,5)}<br>${TS[h.y]||esc(h.s.slice(0,11))}<br><button class="x" title="Видалити" onclick="event.stopPropagation();delCh('${h.id}')">×</button></th>`))}<th title="Автоматично за поточними уроками">Підсумок</th></tr>${J(c.st.map(s=>`<tr><td>${esc(s.n)}</td>${J(ch.map(h=>{const k=h.id+'_'+s.i;return `<td><button class="cell" data-k="${k}" onclick="mc(this)" ${cellA(c,k)||'>'}</button></td>`}))}<td>${fb(c,s)}</td></tr>`))}</table></div>`},
+rep(){const c=C(),chs=srt(c).filter(inR);return `<h2>Звіт за семестр</h2><div class="row np"><label>Семестр<select onchange="sem(+this.value);save();R()"><option value="1" ${S.sem==1?'selected':''}>І семестр</option><option value="2" ${S.sem==2?'selected':''}>ІІ семестр</option></select></label><label>З<input type="date" value="${S.f}" onchange="S.f=this.value;save();R()"></label><label>По<input type="date" value="${S.t}" onchange="S.t=this.value;save();R()"></label></div>`+repB(c,chs)},
+pr(){const c=C(),chs=srt(c).filter(inR);if(!PS||!c.st.find(s=>s.i==PS))PS=c.st[0]?c.st[0].i:'';
+return `<h2 class="np">Друк у PDF</h2><div class="row np"><label>Документ<select onchange="PV=this.value;R()">${J([['stu','Зошит учня'],['cls','Зведена відомість класу'],['rep','Звіт за семестр'],['blank','Чистий бланк']].map(x=>`<option value="${x[0]}" ${PV==x[0]?'selected':''}>${x[1]}</option>`))}</select></label>
+${PV=='stu'?`<label>Учень<select onchange="PS=this.value;R()">${J(c.st.map(s=>`<option value="${s.i}" ${PS==s.i?'selected':''}>${esc(s.n)}</option>`))}</select></label>`:''}</div>
+<p class="n np">Дані беруться за період, обраний у вкладці «Звіт». Щоб отримати PDF, натисніть «Експорт → PDF» у верхньому меню сторінки (або Ctrl+P → «Зберегти як PDF»).</p>
+<div id="pa" class="${PV=='cls'?'land':''}">${PV=='stu'?dStu(c,chs):PV=='cls'?dCls(c,chs):PV=='rep'?repB(c,chs):dBlank(c)}</div>`},
+dat(){return `<h2>Дані</h2><p>Усе автоматично зберігається в цьому браузері. Щоб перенести на інший комп’ютер — збережіть файл і відкрийте його там.</p>
+<div class="row"><button class="p" onclick="dl()">⬇ Зберегти у файл</button><label>Завантажити з файлу<input type="file" accept=".json,.txt" onchange="ld(this.files[0])"></label></div>
+<p class="n">Якщо файл не завантажується у цьому вікні — скопіюйте текст нижче й збережіть його як .txt; для перенесення вставте текст у поле й натисніть «Завантажити».</p>
+<textarea id="js" rows="8">${esc(JSON.stringify(S))}</textarea><div class="row"><button onclick="navigator.clipboard&&navigator.clipboard.writeText($('#js').value)">Копіювати</button><button onclick="ldT($('#js').value)">Завантажити з поля</button></div>`}
+};
+function repB(c,chs){const sb=[...new Set(chs.map(h=>h.s))];
+return `<h3>${esc(c.name)} · ${c.grade} клас · ${fd(S.f)}–${fd(S.t)}</h3>${lg(c)}<p class="n">Учнів: ${c.st.length} · робіт: ${chs.length}</p><h4>Загалом по класу</h4>${bar(dd(c,chs,c.st),c)}
+<h4>За предметами</h4>${J(sb.map(s=>`<div class="lb">${esc(s)}</div>${bar(dd(c,chs.filter(h=>h.s==s),c.st),c)}`))}
+<h4>За роботами</h4>${J(chs.map(h=>`<div class="lb">${fd(h.d)} · ${esc(h.y)} <span class="n">(${esc(h.s)})</span></div>${bar(dd(c,[h],c.st),c)}`))}
+<h4>За учнями</h4>${J(c.st.map(s=>{const d=dd(c,chs,[s]),m=d.indexOf(Math.max(...d));return `<div class="lb">${esc(s.n)}${d.some(x=>x)?' — найчастіше: <b>'+LV(c)[m][0]+'</b>':''}</div>${bar(d,c)}`}))}`}
+function dStu(c,chs){const s=c.st.find(x=>x.i==PS);if(!s)return '<p>Додайте учнів.</p>';
+return `<h2>Зошит спостережень — ${esc(s.n)}</h2><p>${esc(c.name)}, ${c.grade} клас · ${fd(S.f)}–${fd(S.t)}</p>${lg(c)}`+tb(['Дата','Вид','Предмет','Очікуваний результат','Рівень','Примітки'],chs.map(h=>{const v=c.mk[h.id+'_'+s.i];return [fd(h.d),esc(h.y),esc(h.s),esc(h.o||''),v==null?'':'<b>'+LV(c)[v][0]+'</b>','']}))+`<h4>Підсумок</h4>${bar(dd(c,chs,[s]),c)}<p>Вчитель(ка): ____________ Дата: __________</p>`}
+function dCls(c,chs){const l=LV(c);return `<h2>Зведена відомість — ${esc(c.name)}, ${c.grade} клас</h2><p>${fd(S.f)}–${fd(S.t)}</p>${lg(c)}`+tb(['№','Учень',...chs.map(h=>fd(h.d).slice(0,5)+'<br>'+esc(h.s.slice(0,10))),'Підсумок','Рівень'],c.st.map((s,i)=>{const d=dd(c,chs,[s]);return [i+1,esc(s.n),...chs.map(h=>{const v=c.mk[h.id+'_'+s.i];return v==null?'':'<b>'+l[v][0]+'</b>'}),d.map((n,j)=>n?l[j][0]+n:'').filter(Boolean).join(' '),(v=>v==null?'':'<b>'+l[v][0]+'</b>')(fin(c,s))]}))}
+function dBlank(c){const r=[];for(let i=0;i<14;i++)r.push(['','','','','','']);return `<h2>Зошит спостережень</h2><p>Учень(-ця): ______________________ Клас: ______ Семестр: ______</p>${lg(c)}`+tb(['Дата','Вид роботи','Предмет','Очікуваний результат','Рівень','Примітки'],r)}
+function R(){$('#app').innerHTML=VW[V]();$('#nav').innerHTML=J([['cls','Клас'],['out','Результати'],['chk','Перевірки'],['jr','Журнал'],['rep','Звіт'],['pr','Друк']].map(t=>`<button class="${V==t[0]?'on':''}" onclick="V='${t[0]}';R()">${t[1]}</button>`));
+$('#cs0').innerHTML=J(S.cls.map((c,i)=>`<option value="${i}" ${i==S.cur?'selected':''}>${esc(c.name)} (${c.grade} кл.)</option>`));if(V=='chk')fo()}
+function fo(){const s=$('#cs').value;$('#co').innerHTML='<option value="">— без прив’язки —</option>'+J((C().out[s]||[]).map(o=>`<option>${esc(o)}</option>`))}
+function addSt(){const c=C();$('#paste').value.split(/\r?\n/).forEach(r=>{const n=r.split('\t').map(x=>x.trim()).filter(x=>x&&!/^\d+[.)]?$/.test(x)).join(' ').replace(/^\d+[.)]\s*/,'');if(n)c.st.push({i:uid(),n})});save();R()}
+function delSt(i){const c=C();c.st=c.st.filter(s=>s.i!=i);save();R()}
+function delCl(){if(!DC){DC=1;R();return}DC=0;if(S.cls.length>1){S.cls.splice(S.cur,1);S.cur=0}else S.cls[0]=mkC('2-А',2);save();R()}
+function setOut(i,v){const c=C();c.out[Object.keys(c.out)[i]]=v.split('\n').map(x=>x.trim()).filter(Boolean);save()}
+function delSub(i){const c=C();delete c.out[Object.keys(c.out)[i]];save();R()}
+function addSub(){const n=$('#ns').value.trim();if(n){C().out[n]=[];save();R()}}
+function addCh(){const y=$('#cy').value,t=y;C().ch.push({id:uid(),t,d:$('#cd').value,y,s:$('#cs').value,o:$('#co').value});save();R()}
+function setD(id,v){C().ch.find(h=>h.id==id).d=v;save()}
+function delCh(id){const c=C();c.ch=c.ch.filter(h=>h.id!=id);save();R()}
+function fin(c,s){let a=c.ch.filter(inR);const l=a.filter(h=>h.y=='Урок'||h.y=='Практична робота'||h.y=='Тестування');if(l.length)a=l;const v=a.map(h=>c.mk[h.id+'_'+s.i]).filter(x=>x!=null&&x<4);return v.length?(Math.ceil(v.reduce((p,q)=>p+q,0)/v.length-0.5)||0):null}
+function fb(c,s){const v=fin(c,s);return v==null?'':`<b class="fb" style="background:${CL[v]}" title="${LV(c)[v][1]}">${LV(c)[v][0]}</b>`}
+function setY(id,v){C().ch.find(h=>h.id==id).y=v;save();R()}
+function genL(){const c=C(),w=[...document.querySelectorAll('.wd:checked')].map(x=>+x.value),s=$('#ls').value;if(!w.length||!S.f||!S.t)return;const have=new Set(c.ch.filter(h=>h.y=='Урок'&&h.s==s).map(h=>h.d));for(let d=new Date(S.f+'T12:00:00'),e=new Date(S.t+'T12:00:00');d<=e;d.setDate(d.getDate()+1)){if(w.includes(d.getDay())){const ds=d.toISOString().slice(0,10);if(!have.has(ds))c.ch.push({id:uid(),t:'Урок',d:ds,y:'Урок',s,o:''})}}save();R()}
+function pw(i){const ch=srt(C());if(ch[i]){S.cw=ch[i].id;R()}}
+function sv(el){const c=C(),k=el.dataset.k,j=+el.dataset.j;if(c.mk[k]===j)delete c.mk[k];else c.mk[k]=j;save();[...el.parentNode.children].forEach((b,x)=>{const on=c.mk[k]===x;b.style.background=on?CL[x]:'';b.style.color=on?'#fff':'';b.style.borderColor=on?CL[x]:''})}
+function mc(el){const c=C(),k=el.dataset.k,b=S.br;let v=c.mk[k];if(b==null)v=v==null?0:v>=4?null:v+1;else v=b=='x'?null:b;if(v==null)delete c.mk[k];else c.mk[k]=v;save();el.textContent=v==null?'':LV(c)[v][0];el.style.background=v==null?'':CL[v]}
+function dl(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='zoshyt-sposterezhen.json';a.click()}catch(e){}}
+function ldT(t){try{const d=JSON.parse(t);if(!d.cls||!d.cls.length)throw 0;S=d;if(!S.f)sem(1);save();R()}catch(e){alert&&0;$('#js').value='Помилка: це не файл зошита'}}
+function ld(f){if(!f)return;const r=new FileReader();r.onload=()=>ldT(r.result);r.readAsText(f)}
+R();
+</script></body></html>
